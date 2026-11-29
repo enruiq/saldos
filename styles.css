@@ -1,0 +1,53 @@
+:root {
+  --bg: #0f1115; --card: #181b22; --line: #262a33; --text: #e8eaf0; --muted: #8b91a0;
+  --ok: #3ecf8e; --warn: #f5b942; --bad: #f2555a; --accent: #7aa2ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { padding: env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom)); }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: rgba(15,17,21,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.top-actions { display: flex; gap: 6px; }
+main { padding: 12px 16px; max-width: 640px; margin: 0 auto; }
+.list { display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.card-head { display: flex; align-items: center; gap: 8px; }
+.card-head .name { margin: 0; font-size: 15px; font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #232836; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.value { font-size: 30px; font-weight: 700; margin: 8px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.value.err { font-size: 14px; font-weight: 500; color: var(--bad); }
+.value.loading { color: var(--muted); }
+.bar { height: 6px; background: #232836; border-radius: 99px; overflow: hidden; margin: 6px 0; }
+.bar span { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width .4s; }
+.bar.warn span { background: var(--warn); } .bar.bad span { background: var(--bad); }
+.card-foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.grow { flex: 1; } .hidden { display: none !important; }
+a { color: var(--accent); text-decoration: none; }
+button { font: inherit; color: var(--text); background: #232836; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+button.icon { width: 38px; height: 38px; padding: 0; font-size: 18px; background: transparent; border-color: transparent; }
+button.ghost { background: transparent; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0b1020; font-weight: 600; }
+button.danger { background: transparent; color: var(--bad); border-color: #4a2427; }
+button.small { padding: 4px 10px; }
+button:disabled { opacity: .5; }
+.spin { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%;
+  font-size: 28px; background: var(--accent); color: #0b1020; border: 0; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.empty { text-align: center; padding: 60px 20px; }
+dialog { width: min(520px, calc(100% - 24px)); max-height: 90vh; background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { margin: 0 0 12px; font-size: 18px; }
+label { display: block; margin: 10px 0; font-size: 13px; color: var(--muted); }
+label.check { display: flex; gap: 8px; align-items: center; color: var(--text); }
+input, select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+label.check input { width: auto; margin: 0; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+code { background: #232836; padding: 1px 5px; border-radius: 5px; }

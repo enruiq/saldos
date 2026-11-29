@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Saldos API</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Saldos</h1>
+  <div class="top-actions">
+    <button id="btnRefresh" class="icon" aria-label="Actualizar todo" title="Actualizar todo">⟳</button>
+    <button id="btnSettings" class="icon" aria-label="Ajustes" title="Ajustes">⚙</button>
+  </div>
+</header>
+
+<main>
+  <p id="lastSync" class="muted small"></p>
+  <section id="list" class="list"></section>
+  <div id="empty" class="empty hidden">
+    <p>Aún no tienes cuentas.</p>
+    <p class="muted small">Añade Anthropic, ElevenLabs, X, OpenRouter, DeepSeek o una cuenta manual.</p>
+  </div>
+</main>
+
+<button id="btnAdd" class="fab" aria-label="Añadir cuenta">＋</button>
+
+<!-- Diálogo cuenta -->
+<dialog id="dlgAccount">
+  <form id="formAccount" method="dialog">
+    <h2 id="dlgTitle">Nueva cuenta</h2>
+    <label>Servicio
+      <select name="provider" id="selProvider"></select>
+    </label>
+    <p id="providerHelp" class="muted small"></p>
+    <label>Nombre
+      <input name="name" placeholder="p. ej. Anthropic personal" required>
+    </label>
+    <div id="dynFields"></div>
+    <div class="row">
+      <button type="button" id="btnDelete" class="danger hidden">Eliminar</button>
+      <span class="grow"></span>
+      <button type="button" value="cancel" id="btnCancel" class="ghost">Cancelar</button>
+      <button type="submit" value="ok" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo ajustes -->
+<dialog id="dlgSettings">
+  <form id="formSettings" method="dialog">
+    <h2>Ajustes</h2>
+    <p class="muted small">Anthropic y X no permiten llamadas directas desde el navegador (CORS). Para consultarlas automáticamente necesitas un proxy propio — en la carpeta hay un <code>worker.js</code> listo para Cloudflare Workers (gratis).</p>
+    <label>URL del proxy
+      <input name="proxyUrl" placeholder="https://saldos-proxy.tu-usuario.workers.dev" inputmode="url">
+    </label>
+    <label>Token del proxy
+      <input name="proxyToken" type="password" autocomplete="off" placeholder="el mismo que pusiste en PROXY_TOKEN">
+    </label>
+    <label class="check"><input type="checkbox" name="proxyAll"> Usar el proxy para todos los servicios</label>
+    <hr>
+    <p class="muted small">Las claves se guardan solo en este dispositivo (localStorage). Usa claves de solo lectura cuando el servicio lo permita.</p>
+    <div class="row">
+      <button type="button" id="btnExport" class="ghost">Exportar</button>
+      <button type="button" id="btnImport" class="ghost">Importar</button>
+      <span class="grow"></span>
+      <button type="submit" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<template id="tplCard">
+  <article class="card">
+    <div class="card-head">
+      <span class="badge"></span>
+      <h3 class="name"></h3>
+      <button class="icon edit" aria-label="Editar">✎</button>
+    </div>
+    <div class="value"></div>
+    <div class="bar hidden"><span></span></div>
+    <div class="detail muted small"></div>
+    <div class="card-foot">
+      <span class="when muted small"></span>
+      <span class="grow"></span>
+      <a class="dash small" target="_blank" rel="noopener">Panel ↗</a>
+      <button class="refresh small ghost">Actualizar</button>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
